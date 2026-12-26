@@ -12,7 +12,7 @@ This project provides **two versions** of the tool:
 Both versions implement the same core idea:  
 Given questionnaire item texts, the framework performs semantic encoding, clustering, topic modeling, and representative-item selection, and then returns a simplified short form together with topic summaries and visualization.
 
-> **Note.** The current **_WebApp_** release is the online demo version of the system. To keep deployment lightweight, the default text encoder uses the *Qwen3 embedding API* (i.e., online version) instead of the local *[Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B)* model. The **_Code_** release is the pure local-model version, which corresponds to the paper's setup. So their simplification results may slightly differ.
+> **Note.** The current **_WebApp_** release is the online demo version of the system. To keep deployment lightweight, the default text encoder uses the *Qwen3 embedding API* (i.e., online version) instead of the local *[Qwen3-Embedding-4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B)* model. The **_Code_** release is the pure local-model version, which corresponds to the paper's setup. Consequently, the two versions may produce slightly different semantic structures and simplification results, depending on the questionnaire, embedding model, and parameter settings.
 
 ---
 
@@ -328,6 +328,34 @@ Make sure:
 * the correct conda environment is activated
 * dependencies in `scale-simp-code/requirements.txt` are installed
 * the notebook is opened from the correct folder
+---
+
+## Practical Tips
+
+Based on our experience with additional questionnaires, we offer two practical suggestions for getting started.
+
+### 1. Item Prefix
+
+We generally recommend adding a concise but informative shared instruction before questionnaire items, particularly when the items are short, fragmented, or highly descriptive. This may help the embedding model capture the intended assessment context and distinguish questionnaire items from ordinary descriptive statements.
+
+For example:
+
+* Please indicate how well the following statement describes you:
+* Please indicate how much the following statement has applied to you over the past two weeks:
+
+When available, consider using a concise version of the original questionnaire instructions. The benefits of adding a prefix may vary across questionnaires and embedding models.
+
+### 2. Maximum Number of Topics
+
+We recommend the following initial settings:
+
+* Known factor structure: Try N+1 first then N, where N is the expected number of factors.
+* Unknown factor structure: Start with 0 (automatic topic probing and modeling).
+
+These settings serve as starting points for exploration. Depending on the semantic diversity of the items, a larger number of topics may also be appropriate.
+
+> **Note.** As this framework relies solely on item text, the discovered semantic topics may not correspond one-to-one with the underlying psychometric factors. Researchers are encouraged to interpret the results in light of theoretical knowledge and conduct subsequent psychometric validation.
+
 
 ---
 
