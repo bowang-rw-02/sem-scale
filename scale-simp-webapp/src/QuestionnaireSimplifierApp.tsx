@@ -171,7 +171,7 @@ export default function QuestionnaireSimplifierApp() {
         umap_n_neighbors: neighbors,
         hdbscan_min_cluster_size: minClusterSize,
         hdbscan_min_samples: minSamples,
-        nr_topics: maxTopics > 0 ? maxTopics : null,
+        nr_topics: maxTopics,
         pick_per_topic: pickPerTopic,
       };
 
@@ -324,7 +324,7 @@ export default function QuestionnaireSimplifierApp() {
 
                 {/* Question Prefix */}
                 <div className="mt-3">
-                  <label className="block text-sm font-medium mb-2">Question Prefix: </label>
+                  <label className="block text-sm font-medium mb-2">Question Prefix (Recommended)</label>
                   <input
                     className="w-full rounded-xl border border-neutral-300 px-3 py-2"
                     placeholder={`E.g., Indicate how much this statement describes you:`}
@@ -395,7 +395,8 @@ export default function QuestionnaireSimplifierApp() {
                   className="w-full rounded-xl border border-neutral-300 px-3 py-2"
                 />
                 <p className="text-xs text-neutral-500 mt-1">
-                  Tip: number of factors N is known: recommended to fill in "N" or "N+1" to leave some redundancy; filling in "0": algorithm will determine topic numbers automatically.
+                  Tip: If the number of factors (N) is known, try N+1 first, then N for comparison. If unknown, enter 0 to let the algorithm determine the number of topics.
+                  Note: Semantic topics may not correspond one-to-one with psychometric factors.
                 </p>
               </div>
 
