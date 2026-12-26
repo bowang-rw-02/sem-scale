@@ -330,13 +330,13 @@ Make sure:
 * the notebook is opened from the correct folder
 ---
 
-## Practical Tips
+## Practical Tips for Scale Simplification
 
 Based on our experience with additional questionnaires, we offer two practical suggestions for getting started.
 
 ### 1. Item Prefix
 
-We generally recommend adding a concise but informative shared instruction before questionnaire items, particularly when the items are short, fragmented, or highly descriptive. This may help the embedding model capture the intended assessment context and distinguish questionnaire items from ordinary descriptive statements.
+We generally recommend using a concise and informative item prefix, particularly for short, incomplete, or context-dependent items. For self-contained statements, users may also consider comparing results with and without a prefix.
 
 For example:
 
